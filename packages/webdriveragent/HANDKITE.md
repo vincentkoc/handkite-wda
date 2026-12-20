@@ -45,6 +45,10 @@ reordered, or sent upstream on its own.
 3. `docs: describe the Handkite fork` (this file).
 4. `fix(wda): scope custom bundle identifiers to the runner` adds the
    dedicated override above; the library bundle identifier stays unchanged.
+5. The iOS scheme installs the Handkite icon and the Home Screen name
+   `Handkite Runner` on the generated host. Check the outer app after building,
+   including its signature if signing is enabled. The executable and plugin
+   still use the product names above.
 
 ## Syncing with upstream
 

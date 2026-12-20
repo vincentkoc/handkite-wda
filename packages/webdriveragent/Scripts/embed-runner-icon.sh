@@ -1,7 +1,5 @@
 #!/bin/bash
-# Embed the WDA app icon into the wrapping XCTRunner host app so the
-# installed WebDriverAgent shows the Appium logo on the iOS home screen
-# instead of a blank icon.
+# Apply the Home Screen name and icon to the installed XCTRunner app.
 #
 # Apple's USES_XCTRUNNER auto-generates a Runner.app around UI-testing
 # .xctest bundles but does not inherit icons from the test bundle's
@@ -77,6 +75,11 @@ fi
 /usr/libexec/PlistBuddy -c "Add :CFBundleIcons~ipad:CFBundlePrimaryIcon:CFBundleIconFiles array" "$PLIST"
 /usr/libexec/PlistBuddy -c "Add :CFBundleIcons~ipad:CFBundlePrimaryIcon:CFBundleIconFiles:0 string AppIcon60x60" "$PLIST"
 /usr/libexec/PlistBuddy -c "Add :CFBundleIcons~ipad:CFBundlePrimaryIcon:CFBundleIconFiles:1 string AppIcon76x76" "$PLIST"
+
+# Keep the executable, test bundle and launch protocol unchanged.
+if [ "$PRODUCT_NAME" = HandkiteRunner ]; then
+    /usr/bin/plutil -replace CFBundleDisplayName -string "Handkite Runner" "$PLIST"
+fi
 
 # Re-codesign since we modified the bundle after Xcode signed it. Scheme
 # post-actions never receive EXPANDED_CODE_SIGN_IDENTITY, so the signer has to

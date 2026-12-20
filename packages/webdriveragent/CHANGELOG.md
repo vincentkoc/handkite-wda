@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Handkite fork (unreleased)
+
+* Show the Handkite icon and the name **Handkite Runner** on the iOS Home Screen.
+
 ## [17.0.6](https://github.com/appium/appium-ios/compare/appium-webdriveragent@17.0.5...appium-webdriveragent@17.0.6) (2026-11-14)
 
 ### Miscellaneous Chores
